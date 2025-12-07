@@ -120,13 +120,28 @@ export async function generateTutorResponse(studentQuestion, relevantContent) {
     return_full_text: false
   });
 
-  // Chat models return { role: 'assistant', content: '...' } in generated_text
+  // Chat models return different formats - handle all cases
   const generated = result[0].generated_text;
+
+  // If it's a string, return directly
   if (typeof generated === 'string') {
     return generated.trim();
   }
-  // Handle chat format response
-  return (generated.content || generated.text || JSON.stringify(generated)).trim();
+
+  // If it's an array of messages, get the last assistant message
+  if (Array.isArray(generated)) {
+    const assistantMsg = generated.filter(m => m.role === 'assistant').pop();
+    if (assistantMsg?.content) {
+      return assistantMsg.content.trim();
+    }
+  }
+
+  // If it's a single message object
+  if (generated.content) {
+    return generated.content.trim();
+  }
+
+  return String(generated).trim();
 }
 
 export async function askTutor(question, options = {}) {
