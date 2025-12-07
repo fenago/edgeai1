@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy-First AI Tutor</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="privacy-badge">
+        <span class="shield">🛡️</span>
+        All processing happens on your device
+      </div>
+      <h1>AI Tutor</h1>
+      <p class="subtitle">Ask questions about Science, Math, or History</p>
+      <div class="model-info">
+        <span class="model-label">Models:</span>
+        <span class="model-name">SmolLM2-135M-Instruct</span> +
+        <span class="model-name">MiniLM-L6-v2</span>
+      </div>
+    </header>
+
+    <div class="instructions">
+      <h3>Try asking:</h3>
+      <div class="sample-questions">
+        <button class="sample-btn" data-question="What is photosynthesis?">What is photosynthesis?</button>
+        <button class="sample-btn" data-question="How do I add fractions?">How do I add fractions?</button>
+        <button class="sample-btn" data-question="Who was George Washington?">Who was George Washington?</button>
+        <button class="sample-btn" data-question="What are chloroplasts?">What are chloroplasts?</button>
+      </div>
+    </div>
+
+    <div id="progress" class="progress-container" style="display: none;">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <div id="status" class="status">Initializing...</div>
+    <div id="chat-history" class="chat-history"></div>
+    <div class="input-area">
+      <input
+        type="text"
+        id="question"
+        placeholder="Ask me anything about your studies..."
+        autocomplete="off"
+      >
+      <button id="ask-btn" disabled>Ask</button>
+    </div>
+    <footer>
+      <p>No data leaves your browser. No accounts required. No tracking.</p>
+      <p class="tech-stack">Powered by TinkerBird (vector search) + Transformers.js (local inference)</p>
+    </footer>
+  </div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
