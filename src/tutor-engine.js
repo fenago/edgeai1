@@ -120,7 +120,13 @@ export async function generateTutorResponse(studentQuestion, relevantContent) {
     return_full_text: false
   });
 
-  return result[0].generated_text.trim();
+  // Chat models return { role: 'assistant', content: '...' } in generated_text
+  const generated = result[0].generated_text;
+  if (typeof generated === 'string') {
+    return generated.trim();
+  }
+  // Handle chat format response
+  return (generated.content || generated.text || JSON.stringify(generated)).trim();
 }
 
 export async function askTutor(question, options = {}) {
